@@ -32,7 +32,8 @@ local LINES = {
   { 'ap', '^Increases attack power by (%d+)', classic = true },
   { 'hitPct', '^Improves your chance to hit by (%d+%.?%d*)%%' },
   { 'critPct', '^Improves your chance to get a critical strike by (%d+%.?%d*)%%' },
-  { 'mp5', '^Restores (%d+) mana per 5 sec', classic = true },
+  { 'mp5', '^Restores (%d+) mana per 5 sec', classic = true }, { 'mp5', '^Restores (%d+) Mana per 5 sec%.?$', classic = true },
+  { 'ap', '^%+(%d+) Attack Power%.$', classic = true },
 }
 RS.ITEM_STAT_ORDER = { 'str', 'agi', 'ap', 'crit', 'critPct', 'hit', 'hitPct', 'exp', 'sp', 'holy', 'int', 'mp5' }
 local STAT_WORDS = { str = ' Strength', agi = ' Agility', ap = ' Attack Power', crit = ' Crit Rating', critPct = '% crit', hit = ' Hit Rating', hitPct = '% hit',

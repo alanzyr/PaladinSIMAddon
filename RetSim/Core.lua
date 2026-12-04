@@ -143,8 +143,10 @@ end
 -- Returns the code and how many items and enchants it holds, or nil and a plain sentence.
 function RS.exportCode()
   if InCombatLockdown and InCombatLockdown() then return nil, 'You are in combat. The game hides your items from addons then - make the code after the fight.' end
+  -- The code holds items, talents, race and rotation: it is made even when the character sheet's numbers could not be read.
   local ok, why = RS.doReadCharacter()
-  if not ok then return nil, why end
+  local ch = ok and RS.char or RS.lastPartial
+  if not ok and not (ch and ch.talents) then return nil, why end
   local items, n, e = {}, 0, 0
   for inv = 1, 18 do
     local link = RS.try(GetInventoryItemLink, 'player', inv)
@@ -157,7 +159,6 @@ function RS.exportCode()
       end
     end
   end
-  local ch = RS.char
   return RS.encodeExport({ race = ch.raceKey, talents = ch.talents, mode = RS.db.options.mode, items = items }), n, e
 end
 

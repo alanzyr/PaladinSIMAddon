@@ -17,6 +17,16 @@ local function try(f, ...)
 end
 local function num(v) return (type(v) == 'number' and not isSecret(v)) and v or nil end
 RS.try, RS.num = try, num
+-- What a call answered, as a word for the dump.
+local function answer(f, ...)
+  if type(f) ~= 'function' then return 'no such function' end
+  local r = { pcall(f, ...) }
+  if not r[1] then return 'error: ' .. tostring(r[2]) end
+  if #r == 1 then return 'returned nothing' end
+  local parts = {}
+  for i = 2, math.min(#r, 5) do parts[#parts + 1] = isSecret(r[i]) and 'hidden' or (type(r[i]) .. ' ' .. tostring(r[i])) end
+  return table.concat(parts, ', ')
+end
 
 local RACE_BY_FILE = { Human = 'human', Dwarf = 'dwarf', Scourge = 'undead', Undead = 'undead' }
 -- Raid buffs of the sim that can sit on you as a buff, with the names they go by.
@@ -202,12 +212,27 @@ function RS.readCharacter()
   local NEED = { { 'str', 'Strength' }, { 'int', 'Intellect' }, { 'ap', 'Attack Power' }, { 'crit', 'melee crit' }, { 'spHoly', 'Holy spell power' }, { 'spellCrit', 'spell crit' }, { 'maxMana', 'mana' } }
   for i = 1, #NEED do if sheet[NEED[i][1]] == nil then missing[#missing + 1] = NEED[i][2] end end
   c.sheet = sheet
-  if #missing > 0 then return nil, 'The game did not give out: ' .. table.concat(missing, ', ') .. '. Without them the sim cannot play your character. Type /rsim dump and send the text.' , c end
 
-  -- talents
+  -- talents (read before the sheet is judged: the export code needs them and not the sheet)
   local talents, talentNote = readTalents(raw)
   c.talents = talents
   if talentNote then notes[#notes + 1] = talentNote end
+
+  if #missing > 0 then
+    -- why each number is missing, for /rsim dump: no such function, an error, a hidden value, or what came back
+    raw.calls = {
+      UnitStat = answer(UnitStat, 'player', 1), UnitAttackPower = answer(UnitAttackPower, 'player'),
+      GetCritChance = answer(GetCritChance), GetSpellBonusDamage = answer(GetSpellBonusDamage, 2),
+      GetSpellCritChance = answer(GetSpellCritChance, 2), UnitPowerMax = answer(UnitPowerMax, 'player', 0),
+      inInstance = answer(IsInInstance),
+    }
+    local inside, kind = try(IsInInstance)
+    if inside == true then
+      local where = (kind == 'pvp' or kind == 'arena') and 'a battleground or arena' or 'an instance'
+      return nil, 'You are in ' .. where .. '. The game hides your numbers from addons here (' .. table.concat(missing, ', ') .. '), so the sim cannot play your character. Sim again outside; Export still works here.', c
+    end
+    return nil, 'The game did not give out: ' .. table.concat(missing, ', ') .. '. Without them the sim cannot play your character. Type /rsim dump and send the text.' , c
+  end
 
   -- buffs on you
   local auras, aurasOk = readAuras()
