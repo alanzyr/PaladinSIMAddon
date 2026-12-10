@@ -65,9 +65,14 @@ RS.PROCS = {
   [260205] = { ppm = 2.95, on = "white wf hs soc sor joc cast", dd = { 69, 81, "arcane" }, n = "Highborne Research Tablet" },
   [274270] = { ppm = 1.1, dd = { 100, 152, "nature" }, n = "Weed Whacker" },
   [275645] = { no = "healing does no damage", n = "Reforged Spear" },
+  [278202] = { no = "a dispel does no damage", n = "Dreampiercer" },
+  [278217] = { dd = { 105, 147, "nature" }, n = "Wyr'raendor, the Rotcleaver" },
+  [278304] = { no = "it rolls on harmful spell casts; which paladin abilities count is not known", n = "Prism of Duality" },
+  [278661] = { buff = { sp = 50, dur = 10 }, tx = "+50 spell damage", n = "Hexcalibur" },
   [279480] = { ppm = 1.5, dot = { 14, 2, 10, "bleed" }, n = "Bigger Rock on Bigger Stick" },
   [280032] = { pct = 15, icd = 3, on = "white wf hs soc sor joc cast how", alt = { { w = 1, s = "on the target", dd = { 60, 60, "nature" } }, { w = 1 } }, n = "Bolt's Charged Eyeball" },
   [280080] = { ppm = 1.35, on = "white wf hs soc joc", alt = { { w = 1, s = "Wax", dd = { 189, 189, "arcane" } }, { w = 1, s = "Wane", buff = { str = 40, dur = 10 }, tx = "+40 Strength" } }, n = "Claymore of Two Moons" },
+  [280206] = { dd = { 151, 185, "holy" }, n = "Abysswalker Greathammer" },
   ["e1900"] = { ppm = 1, buff = { str = 100, dur = 15 }, tx = "+100 Strength", n = "Crusader" },
   ["e7940"] = { buff = { str = 120, dur = 20 }, tx = "+120 Strength", n = "Grand Crusader" },
   ["e7942"] = { pct = 7, on = "cast judge", buff = { sp = 70, dur = 20 }, tx = "+70 spell damage", n = "Grand Sorcerer" },
@@ -110,6 +115,7 @@ RS.PROCS = {
   ["u7734"] = { no = "its effects are not known", n = "Six Demon Bag" },
   ["u14022"] = { no = "the servants are not played (their damage is not known)", n = "Barov Peasant Caller" },
   ["u14023"] = { no = "the servants are not played (their damage is not known)", n = "Barov Peasant Caller" },
+  ["u278939"] = { no = "it does no damage", n = "The Hanging Thread" },
 }
 -- the sets with such a bonus: how many pieces it takes and the items that count
 RS.PROC_SETS = {

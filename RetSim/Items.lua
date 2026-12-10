@@ -32,12 +32,13 @@ local LINES = {
   { 'ap', '^Increases attack power by (%d+)', classic = true },
   { 'hitPct', '^Improves your chance to hit by (%d+%.?%d*)%%' },
   { 'critPct', '^Improves your chance to get a critical strike by (%d+%.?%d*)%%' },
+  { 'expPct', '^Reduces chance to be Dodged or Parried by (%d+%.?%d*)%%' },
   { 'mp5', '^Restores (%d+) mana per 5 sec', classic = true }, { 'mp5', '^Restores (%d+) Mana per 5 sec%.?$', classic = true },
-  { 'ap', '^%+(%d+) Attack Power%.$', classic = true },
+  { 'ap', '^%+(%d+) Attack Power%.', classic = true },
 }
-RS.ITEM_STAT_ORDER = { 'str', 'agi', 'ap', 'crit', 'critPct', 'hit', 'hitPct', 'exp', 'sp', 'holy', 'int', 'mp5' }
+RS.ITEM_STAT_ORDER = { 'str', 'agi', 'ap', 'crit', 'critPct', 'hit', 'hitPct', 'exp', 'expPct', 'sp', 'holy', 'int', 'mp5' }
 local STAT_WORDS = { str = ' Strength', agi = ' Agility', ap = ' Attack Power', crit = ' Crit Rating', critPct = '% crit', hit = ' Hit Rating', hitPct = '% hit',
-  exp = ' Expertise Rating', sp = ' spell power', holy = ' Holy spell power', int = ' Intellect', mp5 = ' mana per 5 s' }
+  exp = ' Expertise Rating', expPct = '% expertise', sp = ' spell power', holy = ' Holy spell power', int = ' Intellect', mp5 = ' mana per 5 s' }
 
 -- Where an item goes: the game's "equip location" -> inventory slot numbers (two for rings and trinkets).
 RS.ITEM_SLOTS = {
@@ -101,6 +102,7 @@ function RS.itemStats(api, lines)
   -- a percentage in the tooltip and a rating in the stat list are the same bonus said twice: the rating counts
   if stats.hit and stats.hitPct then stats.hitPct = nil end
   if stats.crit and stats.critPct then stats.critPct = nil end
+  if stats.exp and stats.expPct then stats.expPct = nil end
   for _, k in ipairs({ 'sta', 'spi' }) do local v = fromApi[k] or fromTip[k]; if v and v ~= 0 then stats[k] = v end end   -- read, not counted by the sim
   if weapon.min and weapon.max and weapon.speed then stats.weapon = weapon end
   return stats, unknown
@@ -129,7 +131,7 @@ function RS.valuesWithSwap(v, new, olds, slot, newID)
   local hit = d.hit / v.hitRating + d.hitPct
   o.hit = v.hit + hit
   o.spellHit = v.spellHit + hit
-  o.exp = v.exp + d.exp / v.expRating
+  o.exp = v.exp + d.exp / v.expRating + d.expPct
   o.sp = v.sp + d.sp + d.holy
   o.holyOnly = (v.holyOnly or 0) + d.holy
   o.mp5 = v.mp5 + d.mp5

@@ -18,7 +18,7 @@ for (const f of ['Engine.lua', 'Items.lua']) {
 lua.run(`function READ(lines)
   local s, unknown = RSX.itemStats(nil, lines)
   local out = {}
-  for _, k in ipairs({ 'str', 'agi', 'int', 'ap', 'sp', 'holy', 'hit', 'hitPct', 'crit', 'critPct', 'exp', 'mp5' }) do out[#out + 1] = k .. '=' .. (s[k] or 0) end
+  for _, k in ipairs({ 'str', 'agi', 'int', 'ap', 'sp', 'holy', 'hit', 'hitPct', 'crit', 'critPct', 'exp', 'expPct', 'mp5' }) do out[#out + 1] = k .. '=' .. (s[k] or 0) end
   if s.weapon then out[#out + 1] = 'w=' .. s.weapon.min .. '/' .. s.weapon.max .. '/' .. s.weapon.speed end
   out[#out + 1] = 'unknown=' .. #unknown
   return table.concat(out, ';')
@@ -34,7 +34,7 @@ for (const it of ITEMS) {
   if (s.unknown) withUnknown++;
   const st = it.st || {}, diffs = [];
   const want = { str: st.str || 0, agi: st.agi || 0, int: st.int || 0, ap: st.ap || 0, sp: st.sp || 0, holy: st.holy || 0, exp: st.exp || 0, mp5: st.mp5 || 0, hit: st.hit || 0, crit: st.crit || 0 };
-  const got = { str: s.str, agi: s.agi, int: s.int, ap: s.ap, sp: s.sp, holy: s.holy, exp: s.exp, mp5: s.mp5, hit: s.hit + s.hitPct * D.hitRating, crit: s.crit + s.critPct * D.critRating };
+  const got = { str: s.str, agi: s.agi, int: s.int, ap: s.ap, sp: s.sp, holy: s.holy, exp: s.exp + (s.expPct || 0) * D.expRating, mp5: s.mp5, hit: s.hit + s.hitPct * D.hitRating, crit: s.crit + s.critPct * D.critRating };
   for (const k in want) if (Math.abs(want[k] - got[k]) > 0.51) diffs.push(k + ' ' + got[k] + ' (website ' + want[k] + ')');
   if (it.d) { weapons++; if (!w || w[0] !== it.d[0] || w[1] !== it.d[1] || Math.abs(w[2] - it.d[2]) > 1e-9) diffs.push('weapon ' + (w ? w.join('/') : 'not read') + ' (website ' + it.d.join('/') + ')'); }
   if (diffs.length && WEBSITE_MISSES.has(it.n)) { known++; continue; }
