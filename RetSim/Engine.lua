@@ -90,13 +90,15 @@ function RS.applyConsumables(v)
   elseif v.flask == 'accuracy' then v.hit = v.hit + 2; v.spellHit = v.spellHit + 2
   elseif v.flask == 'precision' then v.exp = v.exp + 2
   elseif v.flask == 'swiftness' then v.haste = (v.haste or 0) + 2 end
-  local agi, int, crit = 0, 0, false
-  if v.elixStr == 'grizzly' then v.str = v.str + 25; crit = true elseif v.elixStr == 'strength' then v.str = v.str + 25 end
-  if v.elixAgi == 'mongoose' then agi = agi + 25; crit = true elseif v.elixAgi == 'agility' then agi = agi + 25 end
-  if v.elixInt == 'owl' then int = int + 25; crit = true end
-  if v.elixSpi == 'sages' then crit = true end
+  local agi, int = 0, 0
+  -- the four elixirs with +2% crit are one group (wowsims Forever R-0054): only the first of them counts, stat and crit
+  local critElix = v.elixStr == 'grizzly' and 'str' or v.elixAgi == 'mongoose' and 'agi' or v.elixInt == 'owl' and 'int' or v.elixSpi == 'sages' and 'spi' or nil
+  -- of the elixirs and Jujus, each stat counts the strongest one only
+  v.str = v.str + math.max((critElix == 'str' or v.elixStr == 'strength') and 25 or 0, v.jujuPower and 30 or 0)
+  if critElix == 'agi' or v.elixAgi == 'agility' or v.elixInt == 'cunning' then agi = agi + 25 end
+  if (critElix == 'int' or v.elixInt == 'cunning') and not v.arcInt then int = int + 25 end   -- Arcane Intellect overwrites an elixir's Intellect
   if v.blasted == 'roids' then v.str = v.str + 25 elseif v.blasted == 'scorpok' then agi = agi + 25 end
-  if crit then v.crit = v.crit + 2; v.spellCrit = v.spellCrit + 2 end   -- the +2% crit is one shared effect: several of these elixirs do not add up
+  if critElix then v.crit = v.crit + 2; v.spellCrit = v.spellCrit + 2 end
   v.crit = v.crit + agi / v.agiPerCrit; v.int = v.int + int; v.mana = v.mana + int * v.manaPerInt
   if v.elixAp == 'juju' then v.apGear = v.apGear + 40 elseif v.elixAp == 'firewater' then v.apGear = v.apGear + 35 end
   if v.elixSp == 'arcane' then v.sp = v.sp + 35 end
