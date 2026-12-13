@@ -193,6 +193,7 @@ function RS.readCharacter()
   raw.manaRegen = { num(regenBase), num(regenCasting) }
   sheet.mp5 = num(regenCasting) and regenCasting * 5 or nil
   sheet.maxMana = num((try(UnitPowerMax, 'player', 0)))
+  sheet.maxHealth = num((try(UnitHealthMax, 'player')))
 
   -- the weapon: the tooltip's own numbers; failing that, the character sheet's damage with Attack Power taken off again
   local lo, hi, _, _, _, _, pct = try(UnitDamage, 'player')

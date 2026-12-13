@@ -56,6 +56,7 @@ function RS.valuesFromSheet(ch, settings)
   v.mana = sheet.maxMana - (sheet.int - v.int) * v.manaPerInt
   v.mp5 = (sheet.mp5 or 0) - (on.bow and 36 or 0) - (on.manaSpring and 25 or 0)
   v.haste = sheet.haste or 0
+  if sheet.maxHealth and sheet.maxHealth > 0 then v.health = sheet.maxHealth end   -- as it is right now, buffs included (Touch of the Grave)
 
   -- the weapon
   if sheet.wMin and sheet.wMax and sheet.wSpeed then v.wMin, v.wMax, v.wSpeed = sheet.wMin, sheet.wMax, sheet.wSpeed

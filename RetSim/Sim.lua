@@ -27,7 +27,7 @@ function RS.simulateOnce(c, mode, seed)
     storeType = nil, storeN = 0, storeExp = 0, released = false,
     vSt = 0, vExp = -1, jotcExp = c.jotcExt and huge or -1, consUntil = -1, cdTide = 0,
     nextSwing = 0.5, gcd = 0, cdJ = 0, cdHS = 0, cdExo = 0, cdHoW = 0, cdCons = 0, cdShock = 0, cdPot = 0, cdRune = 0,
-    cdTotg = 0, cdChili = 0, formStacks = 0, formUntil = -1, nowT = 0, curT = 0, nextMana = 2, inExtra = false,
+    cdTotg = 0, wfCd = -1, cdChili = 0, formStacks = 0, formUntil = -1, nowT = 0, curT = 0, nextMana = 2, inExtra = false,
     echoes = 0, swings = 0, blocked = 0, manaUsed = 0,
   }
   local consTicks, blk = {}, {}
@@ -76,12 +76,19 @@ function RS.simulateOnce(c, mode, seed)
   local function holy(t) return veng(t) * c.twoH * (c.coe and 1.1 or 1) * (t < st.consUntil and 1 + c.consecratedGround / 100 or 1) end
   local function wpn() return c.wMin + R() * (c.wMax - c.wMin) + (c.ap + (st.nowT < st.formUntil and c.formAP or 0) + pAP(st.curT)) / 14 * c.wSpeed end
   local function rnd(a, b) return a + R() * (b - a) end
+  local TOTG_ON = { ['Autoattack'] = true, ['Holy Strike'] = true, ['Seal of Command'] = true, ['Judgement of Command'] = true,
+    ['Judgement of Righteousness'] = true, ['Hammer of Wrath'] = true, ['Exorcism'] = true, ['Holy Shock'] = true }
   local function rec(src, dmg, res)
     local s = S[src]
     if not s then s = { dmg = 0, n = 0, crit = 0, miss = 0 }; S[src] = s end
     s.n = s.n + 1; s.dmg = s.dmg + dmg; st.total = st.total + dmg
     if res == 'crit' then s.crit = s.crit + 1 end
     if res == 'miss' or res == 'dodge' then s.miss = s.miss + 1 end
+    -- Touch of the Grave: a landed attack or cast of your own that deals damage can cast it; procs, echoes and ticks cannot
+    if c.race == 'undead' and dmg > 0 and TOTG_ON[src] and st.curT >= st.cdTotg and R() < 0.2 then
+      st.cdTotg = st.curT + 15
+      if R() * 100 < c.spellMiss then rec('Touch of the Grave', 0, 'miss') else rec('Touch of the Grave', c.totgPct / 100 * c.health, 'hit') end
+    end
   end
   local function rollWhite()
     local r = R() * 100
@@ -130,6 +137,7 @@ function RS.simulateOnce(c, mode, seed)
         if res == 'crit' then d = d * 2 end
         rec('Seal of Command' .. tag, d, res)
         if res == 'crit' then onCrit(t) end
+        if not echo then wf(t) end
         chili(t); if not echo then itemProcs(t, 'soc') end
       end
     elseif type == 'fury' then
@@ -177,7 +185,6 @@ function RS.simulateOnce(c, mode, seed)
       st.storeN = min(3, st.storeN + 1); st.storeExp = t + c.uwDur
     end
     if c.jow and R() < 0.5 then st.mana = min(c.mana, st.mana + c.jowMana) end
-    if c.race == 'undead' and t >= st.cdTotg and R() < 0.2 then rec('Touch of the Grave', c.totgDmg, 'hit'); st.cdTotg = t + 15 end
   end
 
   local function judge(t)
@@ -242,7 +249,8 @@ function RS.simulateOnce(c, mode, seed)
   end
   -- Windfury Totem: chance for an extra weapon attack with bonus attack power; it neither stores nor releases Unsealed Wrath copies
   function wf(t)
-    if not c.wfTotem or R() * 100 >= c.wfChance then return end
+    if not c.wfTotem or t < st.wfCd or R() * 100 >= c.wfChance then return end
+    st.wfCd = t + 0.1   -- a second hit of the same swing gives no second Windfury attack
     local cr = R() * 100 < c.crit + pCrit(t)
     local w = wpn()
     local d = (w + c.wfAP / 14 * c.wSpeed + (c.arthas and 8 or 0)) * c.twoH * armorAt(t) * veng(t)
@@ -391,7 +399,8 @@ function RS.simulateOnce(c, mode, seed)
   local function wantSeal(t)
     if not useUW then return mode.P end
     if st.seal == mode.R then return st.released and mode.P or mode.R end
-    if st.seal == mode.P and st.storeType == mode.P and st.storeN >= mode.N and t < st.storeExp then return mode.R end
+    -- the swap waits until Judgement stays on cooldown through the next swing and the global cooldown after it
+    if st.seal == mode.P and st.storeType == mode.P and st.storeN >= mode.N and t < st.storeExp and (mode.R == 'soc' or st.cdJ >= st.nextSwing + c.gcd) then return mode.R end
     return mode.P
   end
 
