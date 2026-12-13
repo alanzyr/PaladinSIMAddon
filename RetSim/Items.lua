@@ -152,7 +152,7 @@ function RS.valuesWithSwap(v, new, olds, slot, newID)
     for k, x in pairs(v.wornItems) do items[k] = x end
     items[slot] = newID
     o.wornItems = items
-    o.procs = RS.wornProcs(items, v.wornEnchant, v.procPPM)
+    o.procs = RS.wornProcs(items, v.wornEnchant, v.procPPM, v.oil)
   end
   for _, k in ipairs({ 'apGear', 'crit', 'spellCrit', 'hit', 'spellHit', 'exp', 'sp', 'holyOnly', 'mp5' }) do if o[k] < 0 then o[k] = 0 end end
   return o, d

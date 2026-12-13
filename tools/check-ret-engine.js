@@ -76,6 +76,7 @@ const SETUPS = [
   ['Libram of Fervor, raid talents: white hits keep the Judgement up', with_({ jotcLibram: 33, sp: 120 }), P.raid],
   ['Libram of Fervor with another paladin\x27s Judgement: no bonus', with_({ jotcLibram: 33, jotcExt: true, opener: false }), P.ws],
   ['another paladin\x27s Judgement with their Libram of Fervor: 33 more', with_({ jotcExt: true, jotcExtFervor: true, opener: false, sp: 90 }), P.ws],
+  ['a weapon oil whose hit takes spell damage, part of it Holy-only (Shadow Oil)', with_({ procDefs: [{ n: 'Shadow Oil', pct: 15, icd: 10, on: 'white wf hs soc', dd: [63, 72, 'shadow'], spc: 0.56 }], sp: 190, holyOnly: 40 }), P.ws],
   ['a spellblasting potion alone', with_({ combatPot: 'spellblast', potions: false, fight: 200 }), P.shock],
   ['procs: bleed, shadow dot, delayed hit, crit buff, three targets', with_({ procDefs: [{ n: 'Gatorbite Axe', ppm: 2, dot: [30, 1, 7, 'bleed'] }, { n: 'Frightskull Shaft', ppm: 3, dot: [15, 2, 7, 'shadow'] }, { n: 'Sul', ppm: 2, dd: [95, 223, 'shadow'], late: [159, 5, 'shadow'] }, { n: 'Darkspear', ppm: 1, pct: 5, icd: 60, buff: { crit: 4, dur: 20 }, tx: 'x' }, { n: 'Barovian', ppm: 1.9, dot: [49, 1, 5, 'shadow'], sure: true }, { n: 'Needler', ppm: 3, dd: [75, 75, 'phys'] }, { n: 'Flame Wrath', ppm: 1, dd: [133, 175, 'fire'], aoe: 99 }, { n: 'Thunderstrike', ppm: 1, dd: [150, 250, 'nature'], aoe: 3, chain: 0.7 }], targets: 3, hanna: true }), P.raid],
 ];

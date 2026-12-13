@@ -161,8 +161,9 @@ function RS.procList(defs, ppm)
   return out
 end
 
--- The effects of what is worn, as the fight plays them. items: inventory slot -> item id; enchant: the weapon's enchant id.
-function RS.wornProcs(items, enchant, ppm)
+-- The effects of what is worn, as the fight plays them. items: inventory slot -> item id; enchant: the weapon's enchant id;
+-- oil: the weapon oil chosen in the settings.
+function RS.wornProcs(items, enchant, ppm, oil)
   local defs, seen = {}, {}
   for inv = 1, 18 do
     local id = items[inv]
@@ -175,6 +176,8 @@ function RS.wornProcs(items, enchant, ppm)
   end
   local e = enchant and RS.PROCS['e' .. enchant]
   if e and not e.no then defs[#defs + 1] = e end
+  local o = oil and RS.PROCS['o' .. oil]                              -- a weapon oil with an effect of its own
+  if o then defs[#defs + 1] = o end
   for i = 1, #RS.PROC_SETS do
     local S = RS.PROC_SETS[i]
     local n, counted = 0, {}

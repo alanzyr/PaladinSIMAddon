@@ -73,7 +73,7 @@ function RS.simulateOnce(c, mode, seed)
   end
   local jotcVal = c.jotc + (c.jotcExt and (c.jotcExtFervor and 33 or 0) or (c.jotcLibram or 0))   -- the Judgement carries the libram of whoever put it up
   local function spNow(t) return sp0 + (t < st.jotcExp and jotcVal or 0) + (t < st.formUntil and c.formSP or 0) + pSP(t) end
-  local function holy(t) return veng(t) * c.twoH * (t < st.consUntil and 1 + c.consecratedGround / 100 or 1) end
+  local function holy(t) return veng(t) * c.twoH * (c.coe and 1.1 or 1) * (t < st.consUntil and 1 + c.consecratedGround / 100 or 1) end
   local function wpn() return c.wMin + R() * (c.wMax - c.wMin) + (c.ap + (st.nowT < st.formUntil and c.formAP or 0) + pAP(st.curT)) / 14 * c.wSpeed end
   local function rnd(a, b) return a + R() * (b - a) end
   local function rec(src, dmg, res)
@@ -284,7 +284,7 @@ function RS.simulateOnce(c, mode, seed)
     local r
     if p.nc then r = R() * 100 < c.spellMiss and 'miss' or 'hit' else r = rollSpell() end
     if r == 'miss' then rec(p.n, 0, 'miss'); return false end
-    d = d * ((r == 'crit' and 1.5 or 1) * (school == 'fire' and c.coe and 1.1 or 1) * tg)
+    d = d * ((r == 'crit' and 1.5 or 1) * (c.coe and 1.1 or 1) * tg)
     rec(p.n, d, r)
     if r == 'crit' then onCrit(t) end
     return true
@@ -292,7 +292,7 @@ function RS.simulateOnce(c, mode, seed)
   local function pTick(x, d, school, t, res)
     local p, tg = x.p, pTg(x.p)
     local m = 1
-    if school == 'phys' or school == 'bleed' then m = veng(t) elseif school == 'fire' and c.coe then m = 1.1 end
+    if school == 'phys' or school == 'bleed' then m = veng(t) elseif c.coe then m = 1.1 end
     rec(p.n, d * tg * m, res or 'hit')
   end
   local function pFire(x, t, ev)
@@ -305,6 +305,7 @@ function RS.simulateOnce(c, mode, seed)
     if p.stack then x.stk = 0 end
     if p.dd then
       local d = rnd(p.dd[1], p.dd[2])
+      if p.spc then d = d + p.spc * (spNow(t) - (t < st.jotcExp and jotcVal or 0) - (c.holyOnly or 0)) end   -- spell damage that is not Holy-only
       if p.exec and t >= T * (1 - p.exec[1] / 100) then d = d * p.exec[2] end
       landed = pHit(x, d, p.dd[3], t)
     elseif p.dot and not p.sure then
@@ -436,7 +437,7 @@ function RS.simulateOnce(c, mode, seed)
 
   if c.sapper then
     local r = rollSpell()
-    if r == 'miss' then rec('Goblin Sapper Charge', 0, 'miss') else rec('Goblin Sapper Charge', c.sapperDmg * (r == 'crit' and 1.5 or 1), r) end
+    if r == 'miss' then rec('Goblin Sapper Charge', 0, 'miss') else rec('Goblin Sapper Charge', c.sapperDmg * (r == 'crit' and 1.5 or 1) * (c.coe and 1.1 or 1), r) end
   end
   local swingT = c.wSpeed / (1 + (c.haste or 0) / 100)
   local t = 0
