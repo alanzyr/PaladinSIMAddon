@@ -28,6 +28,7 @@ local LINES = {
   -- the classic wording: an item that also carries the short line for the same stat says one bonus twice (the short line counts)
   { 'sp', '^Increases damage and healing done by magical spells and effects by up to (%d+)', classic = true },
   { 'sp', '^Increases healing done by up to %d+ and damage done by up to (%d+) for all magical spells and effects', classic = true },
+  { 'sp', '^Increases damage and healing done by up to (%d+) for all magical spells and effects', classic = true },
   { 'holy', '^Increases damage done by Holy spells and effects by up to (%d+)', classic = true },
   { 'ap', '^Increases attack power by (%d+)', classic = true },
   { 'hitPct', '^Improves your chance to hit by (%d+%.?%d*)%%' },
@@ -81,7 +82,9 @@ function RS.itemStats(api, lines)
     local isEquip = raw:find('^Equip:')
     local s = isEquip and clean(raw:sub(7)) or raw
     local found = false
-    if not isSet and not isUse then
+    -- a bonus that only holds in some kind of area ("... while in Haunted areas") is not counted
+    local areaOnly = s:find(' while in ', 1, true) ~= nil and s:find('doubled', 1, true) == nil
+    if not isSet and not isUse and not areaOnly then
       for i = 1, #LINES do
         local c = LINES[i]
         local n = tonumber((s:match(c[2])))
