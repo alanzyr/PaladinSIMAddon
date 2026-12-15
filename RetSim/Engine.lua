@@ -190,6 +190,21 @@ function RS.wornProcs(items, enchant, ppm, oil)
   return RS.procList(defs, ppm)
 end
 
+-- Seconds taken off the Judgement cooldown by set bonuses of what is worn (items: inventory slot -> item id).
+function RS.judgeCdLess(items)
+  local less = 0
+  for i = 1, #(RS.JUDGE_SETS or {}) do
+    local S = RS.JUDGE_SETS[i]
+    local n, counted = 0, {}
+    for inv = 1, 18 do
+      local id = items and items[inv]
+      if id and S.items[id] and not counted[id] then counted[id] = true; n = n + 1 end
+    end
+    if n >= S.pieces then less = less + S.less end
+  end
+  return less
+end
+
 function RS.derive(v)
   local kings = v.kings and 1.1 or 1
   local bInt = (v.arcInt and 39 or 0) + (v.motw and 12 or 0)

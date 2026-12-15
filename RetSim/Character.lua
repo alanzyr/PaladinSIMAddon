@@ -69,6 +69,7 @@ function RS.valuesFromSheet(ch, settings)
   -- the effects of what you wear that are played in the fight (RS.PROCS): items, the weapon enchant, set bonuses
   v.wornItems, v.wornEnchant = worn.items or {}, worn.mainEnchant
   v.procs = RS.wornProcs(v.wornItems, v.wornEnchant, v.procPPM, v.oil)
+  v.judgeCd = v.judgeCd - RS.judgeCdLess(v.wornItems)   -- a set bonus on the Judgement cooldown
 
   -- a number below zero means the sheet held less than was taken off: say so and stop at zero
   local FLOOR = { apGear = 'Attack Power from gear', crit = 'melee crit', hit = 'hit', spellHit = 'spell hit', sp = 'spell power', spellCrit = 'spell crit', mp5 = 'mana per 5 s', mana = 'mana' }

@@ -144,3 +144,7 @@ RS.PROC_SETS = {
   { key = "s182:5", pieces = 5, name = "Vestments of the Devout", items = { [16690] = true, [16693] = true, [16694] = true, [16695] = true, [16692] = true, [16691] = true, [16696] = true, [16697] = true } },
   { key = "s506:3", pieces = 3, name = "Battlegear of Eternal Justice", items = { [21396] = true } },
 }
+-- the sets whose bonus shortens the Judgement cooldown
+RS.JUDGE_SETS = {
+  { pieces = 5, less = 0.5, name = "Justice Battlegear", items = { [280928] = true, [280927] = true, [280925] = true, [280926] = true, [280929] = true, [280930] = true, [273909] = true, [273911] = true, [273908] = true, [273910] = true } },
+}

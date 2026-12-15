@@ -153,6 +153,7 @@ function RS.valuesWithSwap(v, new, olds, slot, newID)
     items[slot] = newID
     o.wornItems = items
     o.procs = RS.wornProcs(items, v.wornEnchant, v.procPPM, v.oil)
+    o.judgeCd = v.judgeCd + RS.judgeCdLess(v.wornItems) - RS.judgeCdLess(items)
   end
   for _, k in ipairs({ 'apGear', 'crit', 'spellCrit', 'hit', 'spellHit', 'exp', 'sp', 'holyOnly', 'mp5' }) do if o[k] < 0 then o[k] = 0 end end
   return o, d
