@@ -95,7 +95,6 @@ RS.PROCS = {
   ["s186:5"] = { pct = 5, on = "white wf", mana = 200, n = "Beaststalker Armor (5)" },
   ["s181:5"] = { pct = 5, on = "cast cons judge sealcast", mana = 200, n = "Magister's Regalia (5)" },
   ["s182:5"] = { pct = 5, on = "cast cons judge sealcast", mana = 200, n = "Vestments of the Devout (5)" },
-  ["s506:3"] = { pct = 20, on = "judge", mana = 100, n = "Battlegear of Eternal Justice (3)" },
   ["oshadow"] = { pct = 15, icd = 10, on = "white wf hs soc", dd = { 63, 72, "shadow" }, spc = 0.56, n = "Shadow Oil" },
   ["u14554"] = { use = { cd = 900, g = "t", lock = 30 }, buff = { ap = 100, dur = 30 }, tx = "+100 Attack Power", n = "Cloudkeeper Legplates" },
   ["u280071"] = { use = { cd = 300, g = "t", lock = 30 }, buff = { agi = 33, dur = 30 }, tx = "+33 Agility", n = "Flamebreak Talisman" },
@@ -142,9 +141,8 @@ RS.PROC_SETS = {
   { key = "s186:5", pieces = 5, name = "Beaststalker Armor", items = { [16674] = true, [16677] = true, [16678] = true, [16679] = true, [16675] = true, [16676] = true, [16680] = true, [16681] = true } },
   { key = "s181:5", pieces = 5, name = "Magister's Regalia", items = { [16688] = true, [16686] = true, [16687] = true, [16689] = true, [16682] = true, [16684] = true, [16685] = true, [16683] = true } },
   { key = "s182:5", pieces = 5, name = "Vestments of the Devout", items = { [16690] = true, [16693] = true, [16694] = true, [16695] = true, [16692] = true, [16691] = true, [16696] = true, [16697] = true } },
-  { key = "s506:3", pieces = 3, name = "Battlegear of Eternal Justice", items = { [21396] = true } },
 }
 -- the sets whose bonus shortens the Judgement cooldown
 RS.JUDGE_SETS = {
-  { pieces = 5, less = 0.5, name = "Justice Battlegear", items = { [280928] = true, [280927] = true, [280925] = true, [280926] = true, [280929] = true, [280930] = true, [273909] = true, [273911] = true, [273908] = true, [273910] = true } },
+  { pieces = 5, less = 0.5, name = "Justice Battlegear", items = { [280928] = true, [280927] = true, [280930] = true, [280925] = true, [280926] = true, [280929] = true, [273909] = true, [273911] = true, [273908] = true, [273910] = true } },
 }
